@@ -1,0 +1,293 @@
+BackgroundWidget {
+    background: transparent;
+}
+
+/* === ГЛОБАЛЬНЫЕ СТИЛИ === */
+QWidget {
+    font-family: "Shantell Sans";
+}
+
+/* === САЙДБАР === */
+#sidebar {
+    background-color: @SIDEBAR_BG;
+}
+
+#logoText {
+    font-size: 28px;
+    font-weight: bold;
+    color: @TEXT_COLOR;
+    background: transparent;
+}
+
+#btnAbout {
+    font-size: 18px;
+    font-weight: bold;
+    background: transparent;
+    border: none;
+    color: @TEXT_MUTED;
+    padding: 0;
+    text-align: center;
+}
+
+/* === СТРАНИЦА ПРИВЕТСТВИЯ === */
+#welcomeTitle {
+    font-size: 48px;
+    font-weight: bold;
+    color: @TEXT_COLOR;
+    background: transparent;
+}
+
+#welcomeSub {
+    font-size: 20px;
+    color: @TEXT_MUTED;
+    background: transparent;
+}
+
+#btnQuickStartWelcome {
+    color: @TEXT_COLOR;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 10px;
+    border: none;
+}
+
+/* === СТРАНИЦА О ПРОГРАММЕ === */
+#aboutCard {
+    background-color: @CARD_BG;
+    border-radius: 20px;
+    border: 1px solid @BORDER_COLOR;
+}
+
+#aboutTitle {
+    font-size: 36px;
+    font-weight: bold;
+    color: @TEXT_COLOR;
+    background: transparent;
+}
+
+#aboutVersion {
+    font-size: 16px;
+    color: @TEXT_MUTED;
+    background: transparent;
+    margin-bottom: 20px;
+}
+
+#aboutInfo {
+    font-size: 18px;
+    color: @TEXT_COLOR;
+    background: transparent;
+    line-height: 1.5;
+}
+
+/* === КАРТОЧКИ ДАШБОРДА === */
+#timerCard, #tableCard {
+    background-color: @CARD_BG;
+    border-radius: 20px;
+    border: 1px solid @BORDER_COLOR;
+}
+
+#taskLabel {
+    font-size: 16px;
+    font-weight: bold;
+    color: @TEXT_COLOR;
+}
+
+#taskCombo, #filterCombo, #searchEdit {
+    background-color: transparent;
+    border: 2px solid @BORDER_COLOR;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 14px;
+    color: @TEXT_COLOR;
+}
+
+#btnAddTask {
+    background-color: @BUTTON_BG;
+    color: @TEXT_COLOR;
+    border: 3px solid @BORDER_COLOR;
+    border-radius: 20px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+#clockLabel {
+    color: @TEXT_COLOR;
+    margin: 10px 0;
+}
+
+#btnExport {
+    background-color: @BUTTON_BG;
+    color: #FEF7DB;
+    border: 2px solid @BORDER_COLOR;
+    border-radius: 10px;
+    padding: 8px 16px;
+    font-weight: bold;
+}
+
+/* === ТАБЛИЦА === */
+#mainTable {
+    background-color: transparent;
+    color: @TEXT_COLOR;
+    font-size: 14px;
+    border: none;
+    outline: 0;
+}
+
+#mainTable QHeaderView::section {
+    background-color: transparent;
+    color: @TEXT_MUTED;
+    font-weight: bold;
+    border: none;
+    border-bottom: 2px solid @BORDER_COLOR;
+    padding: 8px;
+}
+
+#mainTable::item {
+    padding: 10px 15px;
+    border-bottom: 1px solid @BORDER_COLOR;
+    background-color: @TABLE_ITEM_BG;
+}
+
+#mainTable::item:selected {
+    background-color: @TABLE_ITEM_SEL;
+    color: @TEXT_COLOR;
+    border-bottom: 1px solid @BORDER_COLOR;
+}
+
+#mainTable::item:focus {
+    border: none;
+    border-bottom: 1px solid @BORDER_COLOR;
+    outline: none;
+    background-color: @TABLE_ITEM_SEL;
+}
+
+QTableWidget QLineEdit {
+    background-color: transparent;
+    border: none;
+    color: transparent;
+    selection-background-color: transparent;
+}
+
+/* === КНОПКИ ТАЙМЕРА === */
+#btnStart, #btnPause, #btnStop {
+    background-color: @BTN_START_BG;
+    color: #FEF7DB;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 10px;
+    border: 3px solid @BORDER_COLOR;
+    padding: 0 30px;
+}
+
+#btnStart:hover { background-color: @BTN_START_HOVER; }
+#btnPause:hover { background-color: @BTN_PAUSE_HOVER; }
+#btnStop:hover  { background-color: @BTN_STOP_HOVER; }
+
+#btnStart:disabled, #btnPause:disabled, #btnStop:disabled {
+    background-color: @BTN_DISABLED;
+    color: @TEXT_COLOR;
+}
+
+/* === СТРАНИЦА СТАТИСТИКИ === */
+#statsLabel {
+    font-size: 16px;
+    color: @TEXT_COLOR;
+    font-weight: bold;
+}
+
+#totalTimeLabel {
+    font-size: 48px;
+    font-weight: bold;
+    color: @TEXT_COLOR;
+    margin: 10px 0;
+}
+
+#chartTypeLabel {
+    font-size: 14px;
+    font-weight: bold;
+    color: @TEXT_COLOR;
+}
+
+#helpBtn {
+    background-color: @BUTTON_BG;
+    color: @TEXT_COLOR;
+    border: 1px solid @BORDER_COLOR;
+    border-radius: 14px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+#dateLabel {
+    font-size: 14px;
+    color: @TEXT_COLOR;
+    font-weight: bold;
+}
+
+#chartContainer {
+    background-color: @CARD_BG;
+    border-radius: 15px;
+    border: 1px solid @BORDER_COLOR;
+    color: @TEXT_COLOR;
+}
+
+#statsDateEdit {
+    background-color: transparent;
+    color: @TEXT_COLOR;
+}
+
+#statsDateEdit::drop-down {
+    border: none;
+    background: transparent;
+}
+
+/* === КАЛЕНДАРЬ === */
+QCalendarWidget QTableView {
+    background-color: @BUTTON_BG;
+    color: @TEXT_COLOR;
+    border: none;
+    padding: 0px;
+    margin: 0px;
+}
+
+QCalendarWidget QTableView::item {
+    padding: 0px;
+    margin: 0px;
+    border: none;
+}
+
+QCalendarWidget QAbstractItemView {
+    font-family: "Arial", sans-serif;
+    font-size: 12px;
+    selection-background-color: @TABLE_ITEM_SEL;
+    selection-color: @TEXT_COLOR;
+}
+
+QCalendarWidget QWidget#qt_calendar_navigationbar {
+    background-color: @BORDER_COLOR;
+}
+
+/* === СТРАНИЦА НАСТРОЕК === */
+#settingsCard {
+    background-color: @CARD_BG;
+    border-radius: 15px;
+    border: 1px solid @BORDER_COLOR;
+}
+
+#settingsTitle {
+    font-size: 24px;
+    font-weight: bold;
+    color: @TEXT_COLOR;
+    background: transparent;
+}
+
+#settingsLabel, #settingsCheckbox {
+    font-size: 16px;
+    color: @TEXT_COLOR;
+    background: transparent;
+}
+
+#settingsPathLabel {
+    font-size: 14px;
+    color: @TEXT_MUTED;
+    background: transparent;
+}

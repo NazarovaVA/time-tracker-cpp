@@ -1,0 +1,44 @@
+name: Release — Сборка дистрибутива
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-release:
+    runs-on: windows-latest
+
+    steps:
+      - name: Получение исходного кода
+        uses: actions/checkout@v4
+
+      - name: Установка Qt 6
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.8.*'
+          host: 'windows'
+          target: 'desktop'
+          arch: 'win64_mingw'
+
+      - name: Конфигурация и сборка Release
+        run: |
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --target TimeTracker
+
+      - name: Упаковка зависимостей Qt (windeployqt)
+        run: |
+          mkdir dist\TimeTracker
+          copy build\TimeTracker.exe dist\TimeTracker\
+          windeployqt --release --no-translations dist\TimeTracker\TimeTracker.exe
+
+      - name: Создание ZIP-архива дистрибутива
+        run: Compress-Archive -Path dist\TimeTracker\* -DestinationPath TimeTracker-${{ github.ref_name }}-win64.zip
+
+      - name: Публикация релиза на GitHub
+        uses: softprops/action-gh-release@v2
+        with:
+          files: TimeTracker-${{ github.ref_name }}-win64.zip
