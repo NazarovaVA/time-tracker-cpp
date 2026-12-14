@@ -16,28 +16,29 @@ jobs:
       - name: Получение исходного кода
         uses: actions/checkout@v4
 
-      - name: Установка Qt 6 и родного компилятора MinGW
+      - name: Установка Qt 6 (MSVC 2022 64-bit)
         uses: jurplel/install-qt-action@v4
         with:
           version: '6.8.*'
           host: 'windows'
           target: 'desktop'
-          arch: 'win64_mingw'
-          tools: 'tools_mingw'
+          arch: 'win64_msvc2022_64'
 
       - name: Конфигурация и сборка Release
         run: |
-          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
-          cmake --build build --target TimeTracker
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --config Release --target TimeTracker
 
       - name: Упаковка зависимостей Qt (windeployqt)
+        shell: pwsh
         run: |
-          mkdir dist\TimeTracker
-          copy build\TimeTracker.exe dist\TimeTracker\
-          windeployqt --release --no-translations dist\TimeTracker\TimeTracker.exe
+          New-Item -ItemType Directory -Force -Path dist/TimeTracker | Out-Null
+          Copy-Item build/Release/TimeTracker.exe dist/TimeTracker/
+          windeployqt --release --no-translations dist/TimeTracker/TimeTracker.exe
 
       - name: Создание ZIP-архива дистрибутива
-        run: Compress-Archive -Path dist\TimeTracker\* -DestinationPath TimeTracker-${{ github.ref_name }}-win64.zip
+        shell: pwsh
+        run: Compress-Archive -Path dist/TimeTracker/* -DestinationPath TimeTracker-${{ github.ref_name }}-win64.zip
 
       - name: Публикация релиза на GitHub
         uses: softprops/action-gh-release@v2

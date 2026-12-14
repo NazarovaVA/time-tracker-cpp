@@ -14,20 +14,19 @@ jobs:
       - name: Получение исходного кода
         uses: actions/checkout@v4
 
-      - name: Установка Qt 6 и родного компилятора MinGW
+      - name: Установка Qt 6 (MSVC 2022 64-bit)
         uses: jurplel/install-qt-action@v4
         with:
           version: '6.8.*'
           host: 'windows'
           target: 'desktop'
-          arch: 'win64_mingw'
-          tools: 'tools_mingw'
+          arch: 'win64_msvc2022_64'
 
       - name: Конфигурация CMake
-        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 
       - name: Сборка проекта и тестов
-        run: cmake --build build
+        run: cmake --build build --config Release
 
       - name: Запуск модульных тестов (CTest)
-        run: ctest --test-dir build --output-on-failure
+        run: ctest --test-dir build -C Release --output-on-failure
