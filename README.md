@@ -112,7 +112,7 @@ TimeTracker/
 
 1. Клонируйте репозиторий и перейдите в папку проекта:
    ```bash
-   git clone https://github.com
+   git clone https://github.com/NazarovaVA/time-tracker-cpp.git
    cd time-tracker-cpp
    ```
 
