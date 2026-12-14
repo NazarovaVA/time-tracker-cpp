@@ -14,13 +14,14 @@ jobs:
       - name: Получение исходного кода
         uses: actions/checkout@v4
 
-      - name: Установка Qt 6
+      - name: Установка Qt 6 и родного компилятора MinGW
         uses: jurplel/install-qt-action@v4
         with:
           version: '6.8.*'
           host: 'windows'
           target: 'desktop'
           arch: 'win64_mingw'
+          tools: 'tools_mingw'
 
       - name: Конфигурация CMake
         run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
